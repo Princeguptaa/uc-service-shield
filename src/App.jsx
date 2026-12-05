@@ -5,6 +5,7 @@ import EvaluatorPanel from './components/EvaluatorPanel';
 import StagePlaceholder from './components/StagePlaceholder';
 import Hour0Closeout from './components/stages/Hour0Closeout';
 import Hour48Pulse from './components/stages/Hour48Pulse';
+import AiTriage from './components/stages/AiTriage';
 
 const DEFAULT_TELEMETRY = {
   shield_active: false,
@@ -20,6 +21,11 @@ export default function App() {
   const [drawerOpen, setDrawerOpen] = useState(false);
   const [telemetry, setTelemetry] = useState(DEFAULT_TELEMETRY);
   const [pulseConfirmation, setPulseConfirmation] = useState('');
+  const [triageState, setTriageState] = useState({
+    result: null,
+    mode: null,
+    model: null,
+  });
 
   const scenario = SCENARIOS_BY_ID[scenarioId] || SCENARIOS[0];
 
@@ -27,6 +33,7 @@ export default function App() {
     setScenarioId(nextId);
     setTelemetry(DEFAULT_TELEMETRY);
     setPulseConfirmation('');
+    setTriageState({ result: null, mode: null, model: null });
   };
 
   const handleSelectStage = (nextStage) => {
@@ -39,6 +46,7 @@ export default function App() {
     setActiveTab('shield');
     setTelemetry(DEFAULT_TELEMETRY);
     setPulseConfirmation('');
+    setTriageState({ result: null, mode: null, model: null });
   };
 
   const handleApproveShield = () => {
@@ -83,6 +91,26 @@ export default function App() {
     setActiveTab('shield');
   };
 
+  const handleTriageComplete = (nextTriageState) => {
+    setTriageState(nextTriageState);
+  };
+
+  const handlePickRevisitSlot = () => {
+    setTelemetry((prev) => ({
+      ...prev,
+      shield_active: true,
+      is_warranty_redo: true,
+      north_star_eligible: false,
+    }));
+    setActiveStage('sla');
+    setActiveTab('shield');
+  };
+
+  const handleContinueEscalation = () => {
+    setActiveStage('sla');
+    setActiveTab('shield');
+  };
+
   const renderViewportContent = () => {
     if (activeTab === 'shield' && activeStage === 'hour0') {
       return (
@@ -102,6 +130,18 @@ export default function App() {
           pulseStatus={telemetry.pulse_status}
           onPulseHealthy={handlePulseHealthy}
           onPulseIssue={handlePulseIssue}
+        />
+      );
+    }
+
+    if (activeTab === 'shield' && activeStage === 'triage') {
+      return (
+        <AiTriage
+          scenario={scenario}
+          triageState={triageState}
+          onTriageComplete={handleTriageComplete}
+          onPickRevisitSlot={handlePickRevisitSlot}
+          onContinueEscalation={handleContinueEscalation}
         />
       );
     }
@@ -136,6 +176,7 @@ export default function App() {
           activeStage={activeStage}
           activeTab={activeTab}
           telemetry={telemetry}
+          triageState={triageState}
           drawerOpen={drawerOpen}
           onCloseDrawer={() => setDrawerOpen(false)}
           onSelectScenario={handleSelectScenario}

@@ -6,10 +6,17 @@ export function EvaluatorContent({
   activeStage,
   activeTab,
   telemetry,
+  triageState,
   onSelectScenario,
   onSelectStage,
   onReset,
 }) {
+  const triageModeLabel =
+    triageState?.mode === 'live'
+      ? 'Live Gemini'
+      : triageState?.mode === 'fallback'
+        ? 'Simulated Fallback'
+        : 'Awaiting Triage';
   return (
     <div className="space-y-5">
       {/* Scenario Switcher */}
@@ -100,7 +107,7 @@ export function EvaluatorContent({
             <span>Live Telemetry</span>
           </div>
           <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/80">
-            Phase 1 Active
+            Phase 2 Active
           </span>
         </div>
 
@@ -169,6 +176,40 @@ export function EvaluatorContent({
           <code className="text-amber-300">is_warranty_redo = true</code> or refunded are
           strictly excluded from the 90-Day Non-Redo Repeat Rate numerator.
         </p>
+      </section>
+
+      {/* AI Triage Mode & JSON Payload Inspector */}
+      <section
+        aria-label="AI Triage Inspector"
+        data-testid="triage-inspector"
+        className="rounded-2xl bg-uc-soft border border-uc-border p-3.5 space-y-2"
+      >
+        <div className="flex items-center justify-between gap-2">
+          <h2 className="text-xs font-semibold uppercase tracking-wider text-uc-muted">
+            AI Triage Payload
+          </h2>
+          <span
+            data-testid="triage-mode-pill"
+            className={`text-[10px] font-semibold px-2 py-0.5 rounded-full ${
+              triageState?.mode === 'live'
+                ? 'bg-uc-shield-soft text-uc-shield border border-uc-shield/30'
+                : triageState?.mode === 'fallback'
+                  ? 'bg-amber-100 text-amber-800 border border-amber-300'
+                  : 'bg-uc-canvas text-uc-muted border border-uc-border'
+            }`}
+          >
+            {triageModeLabel}
+          </span>
+        </div>
+
+        <pre
+          data-testid="triage-json-inspector"
+          className="rounded-xl bg-uc-ink text-emerald-300 p-3 text-[11px] leading-relaxed font-mono overflow-x-auto max-h-56 overflow-y-auto whitespace-pre-wrap break-words"
+        >
+          {triageState?.result
+            ? JSON.stringify(triageState.result, null, 2)
+            : '// Run Stage 3 AI Triage to inspect JSON output'}
+        </pre>
       </section>
 
       <p className="text-[11px] text-uc-muted leading-relaxed">{PROTOTYPE_DISCLAIMER}</p>

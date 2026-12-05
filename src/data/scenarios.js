@@ -27,7 +27,7 @@ export const STAGES = [
     subtitle: 'Stage 3 · 3-bucket resolution (never auto-rejects)',
     description:
       'Classifies reported symptoms into Auto-Approve ₹0 Revisit, Human Borderline Handoff, or Out-of-Scope Assisted Support with pre-filled booking context.',
-    phaseNote: 'Interactive Stage 3 + /api/triage build scheduled in Phase 2.',
+    phaseNote: 'Stage 3 · Bounded AI-Assisted 1-Tap Triage + /api/triage',
   },
   {
     id: 'sla',
