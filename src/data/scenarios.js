@@ -9,7 +9,7 @@ export const STAGES = [
     subtitle: 'Stage 1 · Post-job bill lock & 30-day shield activation',
     description:
       'Captures customer sign-off on locked job scope, confirms ₹0 unapproved extras, and activates the explicit 30-day ₹0 Service Shield.',
-    phaseNote: 'Interactive Stage 1 build scheduled in Phase 1.',
+    phaseNote: 'Stage 1 · Closeout Guarantee Card & Bill Lock',
   },
   {
     id: 'hour48',
@@ -18,7 +18,7 @@ export const STAGES = [
     subtitle: 'Stage 2 · Automated Push / WhatsApp check-in',
     description:
       'Proactively checks whether the appliance is running smoothly 48 hours post-service so early regressions trigger 1-tap triage instead of silent churn.',
-    phaseNote: 'Interactive Stage 2 build scheduled in Phase 1.',
+    phaseNote: 'Stage 2 · 48h Push & WhatsApp Check-In',
   },
   {
     id: 'triage',
@@ -60,6 +60,8 @@ export const SCENARIOS = [
     bookingId: 'UC-AP-84920',
     completedTime: 'Today, 2:15 PM',
     partnerLabel: 'Certified Water Purifier Specialist · Partner #RO-412',
+    partnerRating: '4.92',
+    partnerJobs: '1,240+ jobs',
     applianceModel: 'Under-Sink RO + UV Purifier (7-Stage)',
     lockedScope: [
       'Complete sediment & pre-filter housing cleaning',
@@ -127,6 +129,8 @@ export const SCENARIOS = [
     bookingId: 'UC-AC-61704',
     completedTime: 'Today, 4:40 PM',
     partnerLabel: 'Certified HVAC Specialist · Partner #AC-218',
+    partnerRating: '4.89',
+    partnerJobs: '1,890+ jobs',
     applianceModel: '1.5 Ton Inverter Split AC (Indoor + Outdoor)',
     lockedScope: [
       'Foam-jet deep cleaning of indoor cooling coils & blower',

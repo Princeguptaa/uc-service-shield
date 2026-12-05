@@ -13,6 +13,8 @@ export default function StagePlaceholder({
   scenario,
   activeStage,
   activeTab,
+  telemetry,
+  pulseConfirmation,
   onSelectStage,
   onSelectTab,
 }) {
@@ -67,10 +69,20 @@ export default function StagePlaceholder({
 
           <button
             type="button"
-            onClick={() => onSelectTab('shield')}
+            onClick={() => {
+              if (activeTab === 'bookings') {
+                onSelectStage('hour0');
+              } else {
+                onSelectTab('shield');
+              }
+            }}
             className="w-full rounded-xl bg-uc-ink text-white py-2.5 px-4 text-xs font-semibold flex items-center justify-center gap-1.5 hover:bg-black/90 transition-colors"
           >
-            <span>Open Service Shield ({currentStage.shortLabel})</span>
+            <span>
+              {activeTab === 'bookings'
+                ? 'Open Closeout Guarantee Card'
+                : `Open Service Shield (${currentStage.shortLabel})`}
+            </span>
             <ArrowRight className="w-3.5 h-3.5" />
           </button>
         </div>
@@ -100,6 +112,21 @@ export default function StagePlaceholder({
           );
         })}
       </div>
+
+      {/* Reassuring Confirmation Banner after Healthy 48h Pulse */}
+      {currentStage.id === 'day30' && pulseConfirmation && (
+        <div
+          role="status"
+          data-testid="pulse-healthy-confirmation"
+          className="rounded-2xl bg-uc-shield-soft border border-uc-shield/30 p-3.5 flex items-start gap-2.5"
+        >
+          <CheckCircle2 className="w-4 h-4 text-uc-shield shrink-0 mt-0.5" />
+          <div className="text-xs leading-snug">
+            <p className="font-bold text-uc-shield">48h Pulse Logged: Working Great</p>
+            <p className="text-uc-ink mt-0.5">{pulseConfirmation}</p>
+          </div>
+        </div>
+      )}
 
       {/* Stage Placeholder Hero Card */}
       <div className="rounded-2xl bg-uc-soft border border-uc-border/80 p-4 space-y-2.5">

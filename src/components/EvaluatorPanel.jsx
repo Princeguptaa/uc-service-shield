@@ -100,11 +100,37 @@ export function EvaluatorContent({
             <span>Live Telemetry</span>
           </div>
           <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/80">
-            Phase 0 Shell
+            Phase 1 Active
           </span>
         </div>
 
         <dl className="grid grid-cols-2 gap-2 text-xs pt-1">
+          <div className="rounded-lg bg-white/5 p-2">
+            <dt className="text-[10px] text-white/60 uppercase">shield_active</dt>
+            <dd
+              data-testid="telemetry-shield-active"
+              className={`font-mono font-semibold mt-0.5 ${
+                telemetry.shield_active ? 'text-emerald-400' : 'text-white/70'
+              }`}
+            >
+              {String(telemetry.shield_active)}
+            </dd>
+          </div>
+          <div className="rounded-lg bg-white/5 p-2">
+            <dt className="text-[10px] text-white/60 uppercase">pulse_status</dt>
+            <dd
+              data-testid="telemetry-pulse-status"
+              className={`font-mono font-semibold mt-0.5 ${
+                telemetry.pulse_status === 'issue_flagged'
+                  ? 'text-amber-300'
+                  : telemetry.pulse_status === 'healthy'
+                    ? 'text-emerald-400'
+                    : 'text-white/70'
+              }`}
+            >
+              {telemetry.pulse_status}
+            </dd>
+          </div>
           <div className="rounded-lg bg-white/5 p-2">
             <dt className="text-[10px] text-white/60 uppercase">is_warranty_redo</dt>
             <dd
