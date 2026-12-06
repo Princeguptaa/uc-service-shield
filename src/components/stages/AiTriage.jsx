@@ -167,13 +167,15 @@ export default function AiTriage({
                 disabled={isSubmitting}
                 onClick={() => handleChipClick(chip)}
                 aria-pressed={isSelected}
-                className={`w-full text-left rounded-xl px-3 py-2.5 border transition-colors flex items-center justify-between gap-2 ${
+                className={`w-full min-h-[44px] text-left rounded-xl px-3 py-2.5 border transition-colors flex items-center justify-between gap-2 ${
                   isSelected
                     ? 'border-uc-purple bg-uc-purple-soft/70 text-uc-ink'
                     : 'border-uc-border bg-uc-canvas hover:bg-uc-soft text-uc-ink'
                 } disabled:opacity-60`}
               >
-                <span className="text-xs font-medium leading-snug">{chip.label}</span>
+                <span className="text-xs font-medium leading-snug break-words min-w-0">
+                  {chip.label}
+                </span>
                 <span className="rounded-full bg-uc-soft border border-uc-border px-2 py-0.5 text-[10px] font-semibold text-uc-muted shrink-0">
                   {chip.tag}
                 </span>
@@ -220,7 +222,7 @@ export default function AiTriage({
         <button
           type="submit"
           disabled={isSubmitting}
-          className="w-full rounded-xl bg-uc-ink text-white py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-black/90 transition-colors disabled:opacity-60"
+          className="w-full min-h-[44px] rounded-xl bg-uc-ink text-white py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-black/90 transition-colors disabled:opacity-60"
         >
           {isSubmitting ? (
             <>
@@ -277,14 +279,14 @@ export default function AiTriage({
                 </p>
               </div>
 
-              <p className="text-xs text-uc-ink leading-relaxed">
+              <p className="text-xs text-uc-ink leading-relaxed break-words">
                 {triageResult.customer_message}
               </p>
 
               <button
                 type="button"
                 onClick={onPickRevisitSlot}
-                className="w-full rounded-xl bg-uc-shield text-white py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-95 transition-opacity"
+                className="w-full min-h-[44px] rounded-xl bg-uc-shield text-white py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 hover:opacity-95 transition-opacity"
               >
                 <span>Pick ₹0 Revisit Slot</span>
                 <ArrowRight className="w-4 h-4" />
@@ -310,7 +312,7 @@ export default function AiTriage({
                 </div>
               </div>
 
-              <p className="text-xs text-uc-ink leading-relaxed">
+              <p className="text-xs text-uc-ink leading-relaxed break-words">
                 {triageResult.customer_message}
               </p>
 
@@ -318,7 +320,7 @@ export default function AiTriage({
                 <p className="text-[10px] font-bold uppercase tracking-wider text-uc-purple">
                   Pre-Filled Context Summary (No Repeat Needed)
                 </p>
-                <p className="text-[11px] text-uc-ink leading-relaxed">
+                <p className="text-[11px] text-uc-ink leading-relaxed break-words">
                   {triageResult.agent_summary}
                 </p>
               </div>
@@ -326,7 +328,7 @@ export default function AiTriage({
               <button
                 type="button"
                 onClick={onContinueEscalation}
-                className="w-full rounded-xl bg-uc-ink text-white py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-black/90 transition-colors"
+                className="w-full min-h-[44px] rounded-xl bg-uc-ink text-white py-3 px-4 text-xs font-semibold flex items-center justify-center gap-2 hover:bg-black/90 transition-colors"
               >
                 <span>Continue to Resolution / Escalation View</span>
                 <ArrowRight className="w-4 h-4" />

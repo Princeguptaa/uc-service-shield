@@ -22,7 +22,7 @@ export default function BottomNav({ activeTab, onSelectTab }) {
                 type="button"
                 onClick={() => onSelectTab(id)}
                 aria-current={isActive ? 'page' : undefined}
-                className={`relative w-full flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition-colors ${
+                className={`relative w-full min-h-[44px] flex flex-col items-center justify-center gap-0.5 py-1.5 rounded-xl text-[11px] font-medium transition-colors ${
                   isActive
                     ? 'text-uc-ink bg-uc-soft font-semibold'
                     : 'text-uc-muted hover:text-uc-ink'
@@ -40,7 +40,7 @@ export default function BottomNav({ activeTab, onSelectTab }) {
                     strokeWidth={isActive ? 2.2 : 1.8}
                   />
                   {badge && (
-                    <span className="absolute -top-1.5 -right-4 rounded-full bg-uc-shield-soft text-uc-shield border border-uc-shield/25 px-1 text-[9px] font-semibold leading-tight">
+                    <span className="absolute -top-1 -right-3.5 rounded-full bg-uc-shield-soft text-uc-shield border border-uc-shield/25 px-1 text-[9px] font-semibold leading-tight">
                       {badge}
                     </span>
                   )}

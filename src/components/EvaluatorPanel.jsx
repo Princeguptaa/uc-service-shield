@@ -1,4 +1,4 @@
-import { Activity, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
+import { Activity, ExternalLink, RotateCcw, SlidersHorizontal, X } from 'lucide-react';
 import { PROTOTYPE_DISCLAIMER, SCENARIOS, STAGES } from '../data/scenarios';
 
 export function EvaluatorContent({
@@ -28,10 +28,10 @@ export function EvaluatorContent({
           <button
             type="button"
             onClick={onReset}
-            className="inline-flex items-center gap-1 text-xs font-medium text-uc-purple hover:underline"
+            className="inline-flex items-center gap-1.5 rounded-lg px-2.5 py-1.5 text-xs font-semibold text-uc-purple hover:bg-uc-purple-soft transition-colors"
           >
             <RotateCcw className="w-3.5 h-3.5" />
-            Reset
+            Reset Demo
           </button>
         </div>
         <div className="grid grid-cols-1 gap-2">
@@ -82,7 +82,7 @@ export function EvaluatorContent({
                 type="button"
                 onClick={() => onSelectStage(stage.id)}
                 aria-pressed={active}
-                className={`rounded-lg px-2.5 py-2 text-xs font-medium border transition-colors ${
+                className={`rounded-lg px-2.5 py-2 min-h-[40px] text-xs font-medium border transition-colors ${
                   active
                     ? 'bg-uc-ink text-white border-uc-ink'
                     : 'bg-uc-canvas text-uc-ink border-uc-border hover:bg-uc-soft'
@@ -107,7 +107,7 @@ export function EvaluatorContent({
             <span>Live Telemetry</span>
           </div>
           <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/80">
-            Phase 3 Active
+            Shield Live
           </span>
         </div>
 
@@ -212,6 +212,17 @@ export function EvaluatorContent({
             : '// Run Stage 3 AI Triage to inspect JSON output'}
         </pre>
       </section>
+
+      {/* Compact Discovery Engine Link */}
+      <a
+        href="https://uc-discovery-engine01.streamlit.app/"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="w-full min-h-[40px] rounded-xl border border-uc-border bg-uc-soft px-3 py-2 text-xs font-medium text-uc-ink hover:border-uc-purple/40 hover:bg-uc-purple-soft/50 transition-colors flex items-center justify-between gap-2"
+      >
+        <span className="truncate">Open Live Discovery Engine (Data &amp; Sizing)</span>
+        <ExternalLink className="w-3.5 h-3.5 text-uc-purple shrink-0" />
+      </a>
 
       <p className="text-[11px] text-uc-muted leading-relaxed">{PROTOTYPE_DISCLAIMER}</p>
     </div>

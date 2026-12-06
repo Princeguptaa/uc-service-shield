@@ -2,12 +2,13 @@ import { useState } from 'react';
 import { SCENARIOS, SCENARIOS_BY_ID, STAGES } from './data/scenarios';
 import PhoneShell from './components/PhoneShell';
 import EvaluatorPanel from './components/EvaluatorPanel';
-import StagePlaceholder from './components/StagePlaceholder';
 import Hour0Closeout from './components/stages/Hour0Closeout';
 import Hour48Pulse from './components/stages/Hour48Pulse';
 import AiTriage from './components/stages/AiTriage';
 import ResolutionSla from './components/stages/ResolutionSla';
 import Day30Home from './components/stages/Day30Home';
+import BookingsView from './components/tabs/BookingsView';
+import AccountView from './components/tabs/AccountView';
 
 const DEFAULT_TELEMETRY = {
   shield_active: false,
@@ -203,6 +204,29 @@ export default function App() {
       );
     }
 
+    if (activeTab === 'bookings') {
+      return (
+        <BookingsView
+          scenario={scenario}
+          telemetry={telemetry}
+          activeStage={activeStage}
+          day30Booking={day30Booking}
+          onOpenStage={handleSelectStage}
+        />
+      );
+    }
+
+    if (activeTab === 'account') {
+      return (
+        <AccountView
+          scenario={scenario}
+          telemetry={telemetry}
+          onOpenShield={() => setActiveTab('shield')}
+          onOpenStage={handleSelectStage}
+        />
+      );
+    }
+
     if (activeTab === 'shield' && activeStage === 'hour0') {
       return (
         <Hour0Closeout
@@ -265,20 +289,18 @@ export default function App() {
     }
 
     return (
-      <StagePlaceholder
+      <Day30Home
         scenario={scenario}
-        activeStage={activeStage}
-        activeTab={activeTab}
-        telemetry={telemetry}
         pulseConfirmation={pulseConfirmation}
-        onSelectStage={handleSelectStage}
-        onSelectTab={setActiveTab}
+        day30Booking={day30Booking}
+        onBookPlannedService={handleBookPlannedService}
+        onClearDay30Booking={() => setDay30Booking(null)}
       />
     );
   };
 
   return (
-    <div className="min-h-screen w-full bg-uc-soft sm:py-4 sm:px-6 flex items-center justify-center">
+    <div className="min-h-screen w-full bg-uc-soft sm:py-4 sm:px-6 flex items-center justify-center overflow-x-hidden">
       <div className="w-full max-w-[820px] flex flex-col sm:flex-row items-center sm:items-start justify-center gap-6">
         <PhoneShell
           scenario={scenario}

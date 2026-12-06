@@ -154,7 +154,7 @@ export default function Day30Home({
           <button
             type="button"
             onClick={onClearDay30Booking}
-            className="text-[11px] font-semibold underline text-white/90 hover:text-white"
+            className="min-h-[40px] inline-flex items-center text-[11px] font-semibold underline text-white/90 hover:text-white"
           >
             Choose another planned service
           </button>
@@ -209,7 +209,7 @@ export default function Day30Home({
                   <button
                     type="button"
                     onClick={() => onBookPlannedService(service)}
-                    className={`rounded-xl px-3.5 py-2 text-xs font-semibold transition-colors ${
+                    className={`min-h-[40px] rounded-xl px-4 py-2.5 text-xs font-semibold transition-colors shrink-0 ${
                       isBooked
                         ? 'bg-uc-shield text-white'
                         : 'bg-uc-ink text-white hover:bg-black/90'

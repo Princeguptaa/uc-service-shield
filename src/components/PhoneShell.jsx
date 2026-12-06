@@ -12,7 +12,7 @@ export default function PhoneShell({
   return (
     <div
       data-testid="phone-shell"
-      className="w-full min-h-screen sm:min-h-0 sm:w-[390px] sm:h-[844px] sm:max-h-[calc(100vh-2rem)] sm:rounded-[40px] sm:border-[8px] sm:border-uc-ink bg-uc-canvas sm:shadow-phone flex flex-col overflow-hidden"
+      className="w-full h-[100dvh] sm:w-[390px] sm:h-[844px] sm:max-h-[calc(100vh-2rem)] sm:rounded-[40px] sm:border-[8px] sm:border-uc-ink bg-uc-canvas sm:shadow-phone flex flex-col overflow-hidden"
     >
       {/* Mobile Status Bar (desktop frame realism) */}
       <div className="hidden sm:flex items-center justify-between px-6 pt-3 pb-1.5 text-[11px] font-semibold text-uc-ink bg-uc-canvas shrink-0">
@@ -46,7 +46,7 @@ export default function PhoneShell({
           type="button"
           onClick={onOpenEvaluatorDrawer}
           aria-label="Open PM Evaluator Controls"
-          className="sm:hidden inline-flex items-center gap-1.5 rounded-full bg-uc-purple-soft text-uc-purple px-3 py-1.5 text-xs font-semibold shrink-0"
+          className="sm:hidden inline-flex items-center gap-1.5 rounded-full bg-uc-purple-soft text-uc-purple px-3 py-2 min-h-[40px] text-xs font-semibold shrink-0"
         >
           <SlidersHorizontal className="w-3.5 h-3.5" />
           <span>Controls</span>
@@ -54,7 +54,7 @@ export default function PhoneShell({
       </header>
 
       {/* Scrollable Stage Viewport */}
-      <main className="flex-1 overflow-y-auto phone-scroll bg-uc-canvas">
+      <main className="flex-1 overflow-y-auto overflow-x-hidden phone-scroll bg-uc-canvas">
         {children}
       </main>
 

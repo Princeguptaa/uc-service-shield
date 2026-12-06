@@ -187,7 +187,7 @@ export default function ResolutionSla({
             <p className="text-[10px] font-bold uppercase tracking-wider text-uc-purple">
               Pre-Filled 2-Line Context Summary
             </p>
-            <p className="text-xs text-uc-ink leading-relaxed">
+            <p className="text-xs text-uc-ink leading-relaxed break-words">
               {triageState?.result?.agent_summary}
             </p>
             <p className="text-[11px] text-uc-muted">
@@ -305,7 +305,7 @@ export default function ResolutionSla({
             <button
               type="button"
               onClick={onSimulateRevisitFailed}
-              className="w-full rounded-xl bg-uc-canvas border border-uc-purple/40 text-uc-purple py-2.5 px-3 text-xs font-semibold hover:bg-uc-purple-soft transition-colors"
+              className="w-full min-h-[40px] rounded-xl bg-uc-canvas border border-uc-purple/40 text-uc-purple py-2.5 px-3 text-xs font-semibold hover:bg-uc-purple-soft transition-colors"
             >
               Simulate Revisit Failed
             </button>
