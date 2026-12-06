@@ -6,12 +6,21 @@ import StagePlaceholder from './components/StagePlaceholder';
 import Hour0Closeout from './components/stages/Hour0Closeout';
 import Hour48Pulse from './components/stages/Hour48Pulse';
 import AiTriage from './components/stages/AiTriage';
+import ResolutionSla from './components/stages/ResolutionSla';
+import Day30Home from './components/stages/Day30Home';
 
 const DEFAULT_TELEMETRY = {
   shield_active: false,
   pulse_status: 'pending',
   is_warranty_redo: false,
   north_star_eligible: true,
+};
+
+const DEFAULT_SLA_STATE = {
+  selectedSlot: null,
+  status: 'idle',
+  specialistApprovedRevisit: false,
+  escalationChoice: null,
 };
 
 export default function App() {
@@ -26,6 +35,8 @@ export default function App() {
     mode: null,
     model: null,
   });
+  const [slaState, setSlaState] = useState(DEFAULT_SLA_STATE);
+  const [day30Booking, setDay30Booking] = useState(null);
 
   const scenario = SCENARIOS_BY_ID[scenarioId] || SCENARIOS[0];
 
@@ -34,6 +45,8 @@ export default function App() {
     setTelemetry(DEFAULT_TELEMETRY);
     setPulseConfirmation('');
     setTriageState({ result: null, mode: null, model: null });
+    setSlaState(DEFAULT_SLA_STATE);
+    setDay30Booking(null);
   };
 
   const handleSelectStage = (nextStage) => {
@@ -47,6 +60,8 @@ export default function App() {
     setTelemetry(DEFAULT_TELEMETRY);
     setPulseConfirmation('');
     setTriageState({ result: null, mode: null, model: null });
+    setSlaState(DEFAULT_SLA_STATE);
+    setDay30Booking(null);
   };
 
   const handleApproveShield = () => {
@@ -102,16 +117,92 @@ export default function App() {
       is_warranty_redo: true,
       north_star_eligible: false,
     }));
+    setSlaState(DEFAULT_SLA_STATE);
     setActiveStage('sla');
     setActiveTab('shield');
   };
 
   const handleContinueEscalation = () => {
+    setSlaState(DEFAULT_SLA_STATE);
     setActiveStage('sla');
     setActiveTab('shield');
   };
 
+  const handleConfirmRevisitSlot = (slotLabel) => {
+    setSlaState((prev) => ({
+      ...prev,
+      selectedSlot: slotLabel,
+      status: 'revisit_confirmed',
+    }));
+    setTelemetry((prev) => ({
+      ...prev,
+      shield_active: true,
+      is_warranty_redo: true,
+      north_star_eligible: false,
+    }));
+  };
+
+  const handleSimulateSpecialistApprove = () => {
+    setSlaState((prev) => ({
+      ...prev,
+      specialistApprovedRevisit: true,
+      status: 'idle',
+    }));
+    setTelemetry((prev) => ({
+      ...prev,
+      shield_active: true,
+    }));
+  };
+
+  const handleSimulateRevisitFailed = () => {
+    setSlaState((prev) => ({
+      ...prev,
+      status: 'escalation_triggered',
+    }));
+  };
+
+  const handleSelectEscalation = (choice) => {
+    setSlaState((prev) => ({
+      ...prev,
+      status: 'sla_resolved',
+      escalationChoice: choice,
+    }));
+    setTelemetry((prev) => ({
+      ...prev,
+      shield_active: true,
+      is_warranty_redo: true,
+      north_star_eligible: false,
+    }));
+  };
+
+  const handleGoToDay30 = () => {
+    setActiveStage('day30');
+    setActiveTab('shield');
+  };
+
+  const handleBookPlannedService = (service) => {
+    setDay30Booking(service);
+    setTelemetry((prev) => ({
+      ...prev,
+      shield_active: true,
+      is_warranty_redo: false,
+      north_star_eligible: true,
+    }));
+  };
+
   const renderViewportContent = () => {
+    if (activeTab === 'home') {
+      return (
+        <Day30Home
+          scenario={scenario}
+          pulseConfirmation={pulseConfirmation}
+          day30Booking={day30Booking}
+          onBookPlannedService={handleBookPlannedService}
+          onClearDay30Booking={() => setDay30Booking(null)}
+        />
+      );
+    }
+
     if (activeTab === 'shield' && activeStage === 'hour0') {
       return (
         <Hour0Closeout
@@ -142,6 +233,33 @@ export default function App() {
           onTriageComplete={handleTriageComplete}
           onPickRevisitSlot={handlePickRevisitSlot}
           onContinueEscalation={handleContinueEscalation}
+        />
+      );
+    }
+
+    if (activeTab === 'shield' && activeStage === 'sla') {
+      return (
+        <ResolutionSla
+          scenario={scenario}
+          triageState={triageState}
+          slaState={slaState}
+          onConfirmRevisitSlot={handleConfirmRevisitSlot}
+          onSimulateSpecialistApprove={handleSimulateSpecialistApprove}
+          onSimulateRevisitFailed={handleSimulateRevisitFailed}
+          onSelectEscalation={handleSelectEscalation}
+          onGoToDay30={handleGoToDay30}
+        />
+      );
+    }
+
+    if (activeTab === 'shield' && activeStage === 'day30') {
+      return (
+        <Day30Home
+          scenario={scenario}
+          pulseConfirmation={pulseConfirmation}
+          day30Booking={day30Booking}
+          onBookPlannedService={handleBookPlannedService}
+          onClearDay30Booking={() => setDay30Booking(null)}
         />
       );
     }

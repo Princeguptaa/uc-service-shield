@@ -107,7 +107,7 @@ export function EvaluatorContent({
             <span>Live Telemetry</span>
           </div>
           <span className="text-[10px] font-medium px-2 py-0.5 rounded-full bg-white/10 text-white/80">
-            Phase 2 Active
+            Phase 3 Active
           </span>
         </div>
 
@@ -152,6 +152,7 @@ export function EvaluatorContent({
           <div className="rounded-lg bg-white/5 p-2">
             <dt className="text-[10px] text-white/60 uppercase">north_star_eligible</dt>
             <dd
+              data-testid="telemetry-north-star-eligible"
               className={`font-mono font-semibold mt-0.5 ${
                 telemetry.north_star_eligible ? 'text-emerald-400' : 'text-amber-300'
               }`}

@@ -36,7 +36,7 @@ export const STAGES = [
     subtitle: 'Stage 4A · ₹0 diagnostic revisit & Senior Tech / Refund SLA',
     description:
       'Schedules a ₹0 warranty revisit tagged is_warranty_redo = true and triggers Automatic Escalation SLA (Senior Technician or Instant Refund) if the revisit fails.',
-    phaseNote: 'Interactive Stage 4A build scheduled in Phase 3.',
+    phaseNote: 'Stage 4A · ₹0 Revisit Slot Picker & Automatic Escalation SLA',
   },
   {
     id: 'day30',
@@ -45,7 +45,7 @@ export const STAGES = [
     subtitle: 'Stage 4B · Non-discounted UC Home retention prompt',
     description:
       'Marks clean 30-day Service Shield completion and surfaces high-trust cross-category bookings on UC Home with zero promotional discounts.',
-    phaseNote: 'Interactive Stage 4B build scheduled in Phase 3.',
+    phaseNote: 'Stage 4B · Non-Discounted UC Home Trust Handoff',
   },
 ];
 
