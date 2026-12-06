@@ -94,6 +94,45 @@ describe('Phase 4: Zero Dead Ends on Bottom Navigation & Visual Polish', () => {
     expect(screen.getByTestId('telemetry-warranty-redo')).toHaveTextContent('false');
     expect(screen.getByTestId('telemetry-north-star-eligible')).toHaveTextContent('true');
   });
+
+  it('syncs bottom-nav tab when jumping stages from another tab (shield for hour0-sla, home for day30)', async () => {
+    const user = userEvent.setup();
+    render(<App />);
+
+    const nav = screen.getByRole('navigation', { name: 'UC App Navigation' });
+    const jumper = screen.getByRole('region', { name: 'Stage Jumper' });
+
+    // Switch to Account tab first
+    await user.click(within(nav).getByRole('button', { name: /Account/i }));
+    expect(within(nav).getByRole('button', { name: /Account/i })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+
+    // Jump to AI Triage -> should switch bottom nav to Shield and render triage stage
+    await user.click(within(jumper).getByRole('button', { name: 'AI Triage' }));
+    expect(within(nav).getByRole('button', { name: /Shield/i })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+    expect(screen.getByTestId('stage-view-triage')).toBeInTheDocument();
+
+    // Jump to Day 30 -> should switch bottom nav to Home and render Day 30 UC Home
+    await user.click(within(jumper).getByRole('button', { name: 'Day 30' }));
+    expect(within(nav).getByRole('button', { name: /Home/i })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+    expect(screen.getByTestId('stage-view-day30')).toBeInTheDocument();
+
+    // Jump back to Hour 0 -> should switch bottom nav to Shield
+    await user.click(within(jumper).getByRole('button', { name: 'Hour 0' }));
+    expect(within(nav).getByRole('button', { name: /Shield/i })).toHaveAttribute(
+      'aria-current',
+      'page'
+    );
+    expect(screen.getByTestId('stage-view-hour0')).toBeInTheDocument();
+  });
 });
 
 describe('Phase 4: Static Compliance, Disclaimer & Discovery Engine Link Audit', () => {

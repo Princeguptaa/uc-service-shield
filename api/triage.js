@@ -8,7 +8,7 @@ import {
   validateTriageResponse,
 } from '../src/lib/triage.js';
 
-const TRIAGE_MODELS = ['gemini-2.5-flash-lite', 'gemini-2.5-flash'];
+const TRIAGE_MODELS = ['gemini-3.5-flash-lite', 'gemini-3.8-flash'];
 const GEMINI_TIMEOUT_MS = 8000;
 
 const TRIAGE_RESPONSE_SCHEMA = {

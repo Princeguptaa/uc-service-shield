@@ -52,7 +52,7 @@ export default function App() {
 
   const handleSelectStage = (nextStage) => {
     setActiveStage(nextStage);
-    setActiveTab('shield');
+    setActiveTab(nextStage === 'day30' ? 'home' : 'shield');
   };
 
   const handleReset = () => {
@@ -93,7 +93,7 @@ export default function App() {
       `Reassuring confirmation: ${scenario.title} is running smoothly. Your 30-Day Service Shield stayed active with zero issues.`
     );
     setActiveStage('day30');
-    setActiveTab('shield');
+    setActiveTab('home');
   };
 
   const handlePulseIssue = () => {
@@ -178,7 +178,7 @@ export default function App() {
 
   const handleGoToDay30 = () => {
     setActiveStage('day30');
-    setActiveTab('shield');
+    setActiveTab('home');
   };
 
   const handleBookPlannedService = (service) => {

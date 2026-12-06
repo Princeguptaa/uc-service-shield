@@ -228,7 +228,7 @@ describe('Phase 2: Stage 3 AI Triage UI & Evaluator Sync', () => {
       agent_summary:
         'UC-AP-84920 (RO Water Purifier Servicing): Booster pump noise matched locked scope.',
       mode: 'live',
-      model: 'gemini-2.5-flash-lite',
+      model: 'gemini-3.5-flash-lite',
     };
 
     const fetchMock = vi.fn().mockResolvedValue({
